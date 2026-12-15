@@ -1,0 +1,16 @@
+.git
+.github
+.vercel
+node_modules
+.next
+coverage
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+# keep nginx/ and Dockerfile in the context: the build stage reads nginx/*.conf
+# keep dist/ out/ build/ OUT of this list only if you commit prebuilt output on purpose
+dist
+build
+out

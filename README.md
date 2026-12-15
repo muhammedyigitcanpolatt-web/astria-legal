@@ -1,10 +1,8 @@
 # astria-legal
-Public privacy policy, terms, data deletion and support pages for the ASTRIA iOS and Android apps.
+Public privacy policy, terms, data deletion and support pages for the ASTRIA (Chart & Cosmos) iOS and Android apps.
 
-GitHub Pages publishes this repository at:
+Plain static HTML, served by nginx (`Dockerfile`, `nginx/`) on port 8080. Health: `/healthz` and `/api/health`.
+Both `/privacy.html` and `/privacy` work (also terms, support, delete-account). `app-ads.txt` is served at the root.
 
-- https://muhammedyigitcanpolatt-web.github.io/astria-legal/
-- https://muhammedyigitcanpolatt-web.github.io/astria-legal/privacy.html
-- https://muhammedyigitcanpolatt-web.github.io/astria-legal/terms.html
-- https://muhammedyigitcanpolatt-web.github.io/astria-legal/support.html
-- https://muhammedyigitcanpolatt-web.github.io/astria-legal/delete-account.html
+Current address: https://astria-legal.vercel.app (store listing and app code still use it; do not change it before the Google review of Astria 1.2.4 ends).
+Planned address: https://astria.shortmox.com
