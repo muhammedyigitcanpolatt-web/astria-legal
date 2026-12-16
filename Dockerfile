@@ -53,6 +53,16 @@ RUN --mount=type=cache,target=/root/.npm \
 
 # ---------------------------------------------------------------- runtime
 FROM ${NGINX_IMAGE} AS runner
+# The base image lags behind nginx security releases (Dec 2026: still 1.30.6 with known critical CVEs), so nginx
+# comes from nginx.org (signing key ships in the image) and the rest from Alpine. The unused dynamic modules are
+# removed because they pin the old nginx. For newer fixes raise NGINX_PKG (nginx.org/packages/alpine) and push.
+ARG NGINX_PKG=1.30.9-r1
+USER root
+RUN apk del --no-network nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
+ && apk add --no-cache --upgrade --repository https://nginx.org/packages/alpine/v3.24/main nginx=${NGINX_PKG} \
+ && apk upgrade --no-cache \
+ && nginx -v
+USER 101
 # base image already runs as uid 101 (nginx) and listens on 8080
 COPY --from=build --chown=101:101 /conf/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build --chown=101:101 /conf/headers.inc /etc/nginx/conf.d/headers.inc
